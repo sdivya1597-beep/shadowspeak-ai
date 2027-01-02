@@ -1,5 +1,5 @@
 const base = self.registration.scope;
-const key = "shadow-tiny-v3-" + base;
+const key = "shadow-tiny-v4-" + base;
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
