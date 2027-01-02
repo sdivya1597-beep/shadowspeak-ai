@@ -1,5 +1,5 @@
 const base = self.registration.scope;
-const key = "shadow-v2-" + base;
+const key = "shadow-tiny-v3-" + base;
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
@@ -8,9 +8,13 @@ self.addEventListener("install", (e) =>
       const assets =
         (await page.clone().text()).match(/\.\/assets\/[\w.-]+/g) || [];
       await c.addAll(
-        [...assets, "./manifest.webmanifest", "./192.png", "./512.png"].map(
-          (p) => new URL(p, base),
-        ),
+        [
+          ...assets,
+          "./tiny-worker.js",
+          "./manifest.webmanifest",
+          "./192.png",
+          "./512.png",
+        ].map((p) => new URL(p, base)),
       );
       await c.put(base, page);
       await self.skipWaiting();

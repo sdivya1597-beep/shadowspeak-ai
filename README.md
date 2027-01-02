@@ -9,3 +9,9 @@ This GitHub Pages edition uses browser speech synthesis and word recognition. Vo
 Recordings stay in memory for playback. Practice history is saved in this browser. Your browser may send speech to its recognition provider. Avoid entering sensitive information.
 
 This repository contains the deployable static site. See THIRD_PARTY.txt for attribution.
+
+## On-device English recognition
+
+Tap **Use TinyASR** and wait for **TinyASR on** before starting. The English model, VAD and browser runtime download on demand (about 36 MB) and are cached when storage allows. The device processes microphone audio locally in this mode. If browser recognition produced no words, enabling TinyASR can retry that session's buffered audio before you start again. The audio is not sent to the model host. Use headphones to minimize teacher echo.
+
+Model and VAD from [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). Browser runtime and alternate model host from [tinyasr](https://github.com/dkaraush/tinyasr). See their Apache 2.0 license and third-party notices, including Silero VAD. The model weights and WASM are fetched separately and checked against pinned SHA-256 digests.
